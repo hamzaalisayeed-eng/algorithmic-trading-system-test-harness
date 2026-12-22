@@ -1,0 +1,33 @@
+# Example swing bot config (T1). EXAMPLE VALUES, not recommendations: the risk numbers are the plan's section-5 starting suggestions (D5), to be set by the user.
+# account_label "live" additionally needs allow_live = true, live_confirm_account_id = <same as account_id> and a live_gate_file the USER creates by hand.
+[bot]
+name = "swing_example"
+account_id = "PAPER-EXAMPLE-0000"     # placeholder, not a real account id
+account_label = "paper"
+mode = "shadow"
+symbols = ["MES"]
+fee_profile = "example_fee_profile"
+state_dir = "state/swing"
+
+[risk]
+risk_per_trade_pct = 0.5
+max_total_open_risk_pct = 2.0
+max_leverage = 2.0
+margin_buffer_pct = 50.0
+min_liquidation_distance_pct = 10.0
+max_positions = 1
+
+[portfolio]
+max_daily_loss_pct = 2.0
+max_weekly_loss_pct = 4.0
+max_drawdown_pct = 10.0
+max_consecutive_losses = 4
+cooldown_days = 2
+gap_halt_pct = 3.0
+
+[schedule]
+decision_time = "17:30"
+order_window_start = "09:30"
+order_window_end = "09:45"
+tz = "America/New_York"
+order_style = "limit_in_window"

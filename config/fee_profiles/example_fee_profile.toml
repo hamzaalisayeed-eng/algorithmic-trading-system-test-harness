@@ -1,0 +1,61 @@
+# EXAMPLE_ONLY fee and margin profile. EVERY VALUE BELOW IS INVENTED AND UNVERIFIED. It is NOT any broker's schedule.
+#
+# This file exists only so the fee-policy tests and the demos have a profile to read. The numbers are clearly fictional round figures.
+# Rule: a value may be marked status = "VERIFIED" only after you confirm it from your broker's own current documentation or an account
+# statement, and then `verified_on` and `verified_by` must be filled in. The fee policy refuses to use a profile in a live configuration
+# (label live OR mode live) while any value is not VERIFIED. Do not flip a status to make a test pass.
+
+[meta]
+broker = "EXAMPLE_ONLY"
+account_currency = "USD"
+as_of = "1970-01-01"
+source = "EXAMPLE_ONLY: invented numbers, no source"
+
+# Per side (one fill) per contract, USD.
+[commission_per_side_usd.micro]
+value = 0.20
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+
+[exchange_fee_per_side_usd.micro]
+value = 0.30
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+
+[nfa_per_side_usd.micro]
+value = 0.10
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+
+[monthly_market_data_usd]
+value = 5.0
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+
+# Overnight (held) margin per ONE micro contract, USD. Round fictional figures.
+[margin_overnight_usd.MES.initial]
+value = 3000.0
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+[margin_overnight_usd.MES.maintenance]
+value = 2700.0
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+
+[margin_overnight_usd.MNQ.initial]
+value = 5000.0
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+[margin_overnight_usd.MNQ.maintenance]
+value = 4500.0
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+
+[margin_overnight_usd.M2K.initial]
+value = 1500.0
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
+[margin_overnight_usd.M2K.maintenance]
+value = 1350.0
+status = "UNVERIFIED_PLACEHOLDER"
+note = "EXAMPLE_ONLY: invented number"
