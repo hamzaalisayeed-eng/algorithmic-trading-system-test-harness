@@ -9,8 +9,6 @@ An offline test harness for a once-a-day ("swing") futures trading system: how d
 A trading bot fails in boring ways: a duplicate order after a reconnect, a position with no stop, a restart in the middle of a contract roll, a clock that is off by an hour around a daylight-saving change.
 You cannot afford to learn about those with real money. This harness makes each failure mode a repeatable, deterministic test.
 
-[YOUR EXPERIENCE: Why did you build this, and what happened (or nearly happened) that made you care about testing the plumbing before any strategy? One or two concrete moments are worth more than a paragraph of motivation.]
-
 ## What is in it
 
 The package is `tradingharness/` (Python; it imports only the standard library, numpy, pandas, tzdata and itself). Module map:
@@ -46,8 +44,6 @@ Plus a small reference-strategy module (`reference_strategies`). Those three str
 ```
 
 One day, in order: the pipeline reads the completed bar, asks the strategy for a target position, records the intent in the ledger, submits orders with client ids through the broker interface, makes sure every position has a resting protective stop, then reconciles the ledger against the broker. The guard can block new entries (soft latch) or flatten and halt the process (hard latch).
-
-[YOUR EXPERIENCE: Which design decision in this picture was hardest to get right (for example intent-before-action, server-side stops, or the kill latch), and what did you try first that did not work?]
 
 ## Run it
 
@@ -87,8 +83,6 @@ The demo needs no data, no credentials and no network. It simulates 20 trading d
 - The fee profile `config/fee_profiles/example_fee_profile.toml` is an obviously fake example (broker `EXAMPLE_ONLY`, invented numbers). The fee policy refuses to use any profile that still contains unverified values in a live configuration. Contract specifications and margin numbers are illustrative placeholders.
 - Some docstrings still read as if a funded-account ("prop-firm") rule set were the context: the code grew out of a project with such rules in mind. They are generic, configurable parameters here, not any firm's rules.
 - Single-author engineering project; the code is readable, not production-hardened. Deterministic fakes find bugs in your logic, not in your assumptions about a real venue.
-
-[YOUR EXPERIENCE: What would you tell someone about to connect a bot like this to a real paper account for the first time? What would you check first, and what are you least sure the fakes got right?]
 
 ## What this is not
 
